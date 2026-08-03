@@ -1,44 +1,66 @@
 # Quick Start Guide
 
-Get started with the iPhone Screenshot Resizer in 3 simple steps!
+Get started with Screenshot Resizer in a few steps!
 
 ## 🚀 Quick Start
 
-### 1. Run the Script
+### 1. Run It
+
 ```bash
-cd ~/projects/image-resolution
+cd /path/to/Screenshot-Resizer
 ./run.sh
 ```
 
-The script will automatically:
-- Create a virtual environment (if needed)
-- Install all dependencies (if needed)
-- Start the resizer tool
+The script will automatically fetch Dart dependencies (first run only) and
+launch the terminal UI.
 
-### 2. Select Your Screenshots
-When prompted, enter the path to your screenshots folder:
+Prefer a compiled binary you can call from anywhere?
+
+```bash
+./run.sh install
+screenshot-resizer
+```
+
+### 2. Start the Wizard
+
+From the main menu, pick **Resize Screenshots**, then type (or paste) the
+path to your screenshots folder and press `Enter`.
+
 ```
 Enter the path to the folder containing screenshots: /path/to/your/screenshots
 ```
 
-**Tip**: You can drag and drop the folder into the terminal to auto-fill the path!
+### 3. Select Device Types & Resolutions
 
-### 3. Choose Resolutions
-Use your keyboard to select the iPhone resolutions you need:
-- `↑/↓` arrows to navigate
-- `SPACE` to select/unselect
-- `ENTER` to confirm
+Use your keyboard to select what you need:
+
+- `↑` / `↓` to navigate
+- `Space` to select/unselect
+- `Enter` to confirm and move to the next step
 
 ```
-? Select iPhone resolutions (use spacebar to select, enter to confirm)
- ❯ ◉ iPhone 6.5" - Portrait (1242 × 2688)
-   ◉ iPhone 6.7" - Portrait (1284 × 2778)
-   ◯ iPhone 6.5" - Landscape (2688 × 1242)
-   ◯ iPhone 6.7" - Landscape (2778 × 1284)
+   [x] iPhone  ·  Apple
+   [ ] iPad  ·  Apple
+   [ ] Mac  ·  Mac
 ```
 
-### 4. Done! ✅
+Then pick specific target resolutions the same way, `a` to select all.
+
+### 4. Pick Fit Mode & Mockup Style
+
+Choose **Contain** or **Cover** for fitting, then a mockup style (Plain,
+Device Frame, Drop Shadow, Gradient Background). Press `f` to toggle the
+output format between PNG and JPG.
+
+### 5. Review & Process
+
+Confirm the summary to kick off processing — a live progress bar shows
+completion, then a summary screen reports success/failure counts.
+
+### 6. Done! ✅
+
 Your resized screenshots will be in:
+
 ```
 /path/to/your/screenshots/resized_screenshots/
 ```
@@ -46,40 +68,39 @@ Your resized screenshots will be in:
 ## 📱 Common Use Cases
 
 ### App Store Submission (Portrait Only)
-Select these resolutions:
+
+Select device type **iPhone**, then resolutions:
+
 - iPhone 6.5" - Portrait (1242 × 2688)
 - iPhone 6.7" - Portrait (1284 × 2778)
 
 ### App Store Submission (With Landscape)
-Select these resolutions:
-- iPhone 6.5" - Portrait (1242 × 2688)
-- iPhone 6.5" - Landscape (2688 × 1242)
-- iPhone 6.7" - Portrait (1284 × 2778)
-- iPhone 6.7" - Landscape (2778 × 1284)
+
+Select both portrait and landscape variants for the same sizes above.
 
 ### Legacy Support
-Also include:
-- iPhone 5.5" - Portrait (1242 × 2208)
-- iPhone 5.5" - Landscape (2208 × 1242)
+
+Also include the 5.5" and 4.7" iPhone sizes.
 
 ## 🆘 Need Help?
 
 ### "Permission denied" error
+
 ```bash
 chmod +x run.sh
 ```
 
 ### Start fresh
+
 ```bash
-rm -rf venv/
+rm -rf .dart_tool build/
 ./run.sh
 ```
 
-### Check what's installed
+### See all run.sh commands
+
 ```bash
-source venv/bin/activate
-pip list
-deactivate
+./run.sh help
 ```
 
 ## 💡 Pro Tips
@@ -87,9 +108,8 @@ deactivate
 1. **High-Quality Sources**: Use screenshots larger than your target resolution for best results
 2. **Batch Processing**: Put all your screenshots in one folder and process them all at once
 3. **Naming Convention**: Output files include dimensions in the filename for easy identification
-4. **White Background**: Padding uses white background by default - perfect for App Store
+4. **Mockup Styles**: Use Device Frame or Drop Shadow for more polished App Store listing images
 
 ## 📖 More Information
 
 For detailed documentation, see [README.md](README.md)
-
