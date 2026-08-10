@@ -4,6 +4,7 @@ import '../../../../core/error/failures.dart';
 import '../../../../core/presentation/store.dart';
 import '../../../device_catalog/domain/enums/device_type.dart';
 import '../../../device_catalog/domain/repositories/device_catalog_repository.dart';
+import '../../domain/enums/config_mode.dart';
 import '../../domain/enums/mockup_style.dart';
 import '../../domain/enums/output_image_format.dart';
 import '../../domain/enums/resize_fit.dart';
@@ -51,16 +52,73 @@ class WizardStore extends Store<WizardState> {
       state.copyWith(
         step: WizardStep.resolutionSelection,
         availablePresets: presets,
+        resolutionDeviceIndex: 0,
         focusedIndex: 0,
         errorMessage: null,
       ),
     );
   }
 
-  // --- Step 4: fit mode ------------------------------------------------
+  // --- Step 4: config mode ---------------------------------------------
+
+  void confirmConfigModeStep() {
+    final mode = ConfigMode.values[state.focusedIndex];
+    final firstDevice = state.orderedSelectedDeviceTypes.first;
+    emit(
+      state.copyWith(
+        configMode: mode,
+        step: WizardStep.fitModeSelection,
+        configDeviceIndex: 0,
+        focusedIndex: ResizeFit.values.indexOf(
+          mode == ConfigMode.perDevice
+              ? state.fitModeFor(firstDevice)
+              : state.fitMode,
+        ),
+        errorMessage: null,
+      ),
+    );
+  }
+
+  // --- Step 5: fit mode --------------------------------------------------
 
   void confirmFitModeStep() {
     final fit = ResizeFit.values[state.focusedIndex];
+
+    if (state.configMode == ConfigMode.perDevice) {
+      final devices = state.orderedSelectedDeviceTypes;
+      final current = devices[state.configDeviceIndex];
+      final updated = Map<DeviceType, ResizeFit>.of(state.perDeviceFitMode)
+        ..[current] = fit;
+      final nextIndex = state.configDeviceIndex + 1;
+
+      if (nextIndex < devices.length) {
+        emit(
+          state.copyWith(
+            perDeviceFitMode: updated,
+            configDeviceIndex: nextIndex,
+            focusedIndex: ResizeFit.values.indexOf(
+              updated[devices[nextIndex]] ?? state.fitMode,
+            ),
+            errorMessage: null,
+          ),
+        );
+        return;
+      }
+
+      emit(
+        state.copyWith(
+          perDeviceFitMode: updated,
+          step: WizardStep.mockupStyleSelection,
+          configDeviceIndex: 0,
+          focusedIndex: MockupStyle.values.indexOf(
+            state.perDeviceMockupStyle[devices.first] ?? state.mockupStyle,
+          ),
+          errorMessage: null,
+        ),
+      );
+      return;
+    }
+
     emit(
       state.copyWith(
         fitMode: fit,
@@ -71,8 +129,44 @@ class WizardStore extends Store<WizardState> {
     );
   }
 
+  // --- Step 6: mockup style ----------------------------------------------
+
   void confirmMockupStyleStep() {
     final style = MockupStyle.values[state.focusedIndex];
+
+    if (state.configMode == ConfigMode.perDevice) {
+      final devices = state.orderedSelectedDeviceTypes;
+      final current = devices[state.configDeviceIndex];
+      final updated = Map<DeviceType, MockupStyle>.of(
+        state.perDeviceMockupStyle,
+      )..[current] = style;
+      final nextIndex = state.configDeviceIndex + 1;
+
+      if (nextIndex < devices.length) {
+        emit(
+          state.copyWith(
+            perDeviceMockupStyle: updated,
+            configDeviceIndex: nextIndex,
+            focusedIndex: MockupStyle.values.indexOf(
+              updated[devices[nextIndex]] ?? state.mockupStyle,
+            ),
+            errorMessage: null,
+          ),
+        );
+        return;
+      }
+
+      emit(
+        state.copyWith(
+          perDeviceMockupStyle: updated,
+          step: WizardStep.reviewAndConfirm,
+          configDeviceIndex: 0,
+          errorMessage: null,
+        ),
+      );
+      return;
+    }
+
     emit(
       state.copyWith(
         mockupStyle: style,
@@ -83,7 +177,9 @@ class WizardStore extends Store<WizardState> {
   }
 
   void confirmResolutionStep() {
-    if (state.selectedPresetIds.isEmpty) {
+    if (state.currentDevicePresets.every(
+      (preset) => !state.selectedPresetIds.contains(preset.id),
+    )) {
       emit(
         state.copyWith(
           errorMessage: const NoResolutionSelectedFailure().message,
@@ -91,10 +187,31 @@ class WizardStore extends Store<WizardState> {
       );
       return;
     }
+
+    final devices = state.orderedSelectedDeviceTypes;
+    final nextDeviceIndex = state.resolutionDeviceIndex + 1;
+    if (nextDeviceIndex < devices.length) {
+      emit(
+        state.copyWith(
+          resolutionDeviceIndex: nextDeviceIndex,
+          focusedIndex: 0,
+          errorMessage: null,
+        ),
+      );
+      return;
+    }
+
+    final hasMultipleDeviceTypes = devices.length > 1;
     emit(
       state.copyWith(
-        step: WizardStep.fitModeSelection,
-        focusedIndex: ResizeFit.values.indexOf(state.fitMode),
+        step: hasMultipleDeviceTypes
+            ? WizardStep.configModeSelection
+            : WizardStep.fitModeSelection,
+        configMode: ConfigMode.single,
+        configDeviceIndex: 0,
+        focusedIndex: hasMultipleDeviceTypes
+            ? ConfigMode.values.indexOf(ConfigMode.single)
+            : ResizeFit.values.indexOf(state.fitMode),
         errorMessage: null,
       ),
     );
@@ -109,15 +226,126 @@ class WizardStore extends Store<WizardState> {
   // --- Navigation -----------------------------------------------------
 
   void goBack() {
-    final previous = switch (state.step) {
-      WizardStep.deviceTypeSelection => WizardStep.folderInput,
-      WizardStep.resolutionSelection => WizardStep.deviceTypeSelection,
-      WizardStep.fitModeSelection => WizardStep.resolutionSelection,
-      WizardStep.mockupStyleSelection => WizardStep.fitModeSelection,
-      WizardStep.reviewAndConfirm => WizardStep.mockupStyleSelection,
-      _ => state.step,
-    };
-    emit(state.copyWith(step: previous, focusedIndex: 0, errorMessage: null));
+    switch (state.step) {
+      case WizardStep.resolutionSelection:
+        _goBackFromResolution();
+        return;
+      case WizardStep.fitModeSelection:
+        _goBackFromFitMode();
+        return;
+      case WizardStep.mockupStyleSelection:
+        _goBackFromMockupStyle();
+        return;
+      case WizardStep.reviewAndConfirm:
+        final devices = state.orderedSelectedDeviceTypes;
+        emit(
+          state.copyWith(
+            step: WizardStep.mockupStyleSelection,
+            configDeviceIndex: state.configMode == ConfigMode.perDevice
+                ? devices.length - 1
+                : 0,
+            errorMessage: null,
+          ),
+        );
+        return;
+      default:
+        final previous = switch (state.step) {
+          WizardStep.deviceTypeSelection => WizardStep.folderInput,
+          WizardStep.configModeSelection => WizardStep.resolutionSelection,
+          _ => state.step,
+        };
+        emit(
+          state.copyWith(
+            step: previous,
+            resolutionDeviceIndex: previous == WizardStep.resolutionSelection
+                ? (state.orderedSelectedDeviceTypes.length - 1).clamp(0, 1 << 30)
+                : state.resolutionDeviceIndex,
+            focusedIndex: 0,
+            errorMessage: null,
+          ),
+        );
+    }
+  }
+
+  void _goBackFromResolution() {
+    if (state.resolutionDeviceIndex > 0) {
+      emit(
+        state.copyWith(
+          resolutionDeviceIndex: state.resolutionDeviceIndex - 1,
+          focusedIndex: 0,
+          errorMessage: null,
+        ),
+      );
+      return;
+    }
+    emit(
+      state.copyWith(
+        step: WizardStep.deviceTypeSelection,
+        focusedIndex: 0,
+        errorMessage: null,
+      ),
+    );
+  }
+
+  void _goBackFromFitMode() {
+    if (state.configMode == ConfigMode.perDevice &&
+        state.configDeviceIndex > 0) {
+      final previousIndex = state.configDeviceIndex - 1;
+      emit(
+        state.copyWith(
+          configDeviceIndex: previousIndex,
+          focusedIndex: ResizeFit.values.indexOf(
+            state.fitModeFor(state.orderedSelectedDeviceTypes[previousIndex]),
+          ),
+          errorMessage: null,
+        ),
+      );
+      return;
+    }
+    emit(
+      state.copyWith(
+        step: state.selectedDeviceTypes.length > 1
+            ? WizardStep.configModeSelection
+            : WizardStep.resolutionSelection,
+        focusedIndex: ConfigMode.values.indexOf(state.configMode),
+        errorMessage: null,
+      ),
+    );
+  }
+
+  void _goBackFromMockupStyle() {
+    if (state.configMode == ConfigMode.perDevice &&
+        state.configDeviceIndex > 0) {
+      final previousIndex = state.configDeviceIndex - 1;
+      emit(
+        state.copyWith(
+          configDeviceIndex: previousIndex,
+          focusedIndex: MockupStyle.values.indexOf(
+            state.mockupStyleFor(
+              state.orderedSelectedDeviceTypes[previousIndex],
+            ),
+          ),
+          errorMessage: null,
+        ),
+      );
+      return;
+    }
+    final devices = state.orderedSelectedDeviceTypes;
+    final lastIndex = devices.length - 1;
+    emit(
+      state.copyWith(
+        step: WizardStep.fitModeSelection,
+        configDeviceIndex: state.configMode == ConfigMode.perDevice
+            ? lastIndex
+            : 0,
+        focusedIndex: ResizeFit.values.indexOf(
+          state.configMode == ConfigMode.perDevice
+              ? state.fitModeFor(devices[lastIndex])
+              : state.fitMode,
+        ),
+        errorMessage: null,
+      ),
+    );
   }
 
   // --- Step 2: device type -------------------------------------------------
@@ -136,7 +364,7 @@ class WizardStore extends Store<WizardState> {
 
   void selectAllVisiblePresets() {
     final updated = Set<String>.of(state.selectedPresetIds)
-      ..addAll(state.availablePresets.map((p) => p.id));
+      ..addAll(state.currentDevicePresets.map((p) => p.id));
     emit(state.copyWith(selectedPresetIds: updated, errorMessage: null));
   }
 
@@ -147,9 +375,7 @@ class WizardStore extends Store<WizardState> {
       sourceFolder: state.folderPath,
       outputFolder: state.outputFolder,
       images: state.images,
-      targets: state.selectedPresets,
-      fitMode: state.fitMode,
-      mockupStyle: state.mockupStyle,
+      targets: state.resizeTargets,
       outputFormat: state.outputFormat,
     );
 
@@ -215,7 +441,7 @@ class WizardStore extends Store<WizardState> {
   // --- Step 3: resolution --------------------------------------------------
 
   void togglePresetAtFocus() {
-    final preset = state.availablePresets[state.focusedIndex];
+    final preset = state.currentDevicePresets[state.focusedIndex];
     final updated = Set<String>.of(state.selectedPresetIds);
     if (!updated.remove(preset.id)) updated.add(preset.id);
     emit(state.copyWith(selectedPresetIds: updated, errorMessage: null));

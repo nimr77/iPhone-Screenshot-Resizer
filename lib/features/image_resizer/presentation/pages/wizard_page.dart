@@ -2,8 +2,10 @@ import 'package:nocterm/nocterm.dart';
 
 import '../../../../core/di/injector.dart';
 import '../../../device_catalog/domain/enums/device_type.dart';
+import '../../domain/enums/config_mode.dart';
 import '../../domain/enums/mockup_style.dart';
 import '../../domain/enums/resize_fit.dart';
+import '../pages/config_mode_page.dart';
 import '../pages/device_type_page.dart';
 import '../pages/fit_mode_page.dart';
 import '../pages/folder_page.dart';
@@ -43,6 +45,7 @@ class _WizardPageState extends State<WizardPage> {
       ),
       WizardStep.deviceTypeSelection => DeviceTypePage(state: state),
       WizardStep.resolutionSelection => ResolutionPage(state: state),
+      WizardStep.configModeSelection => ConfigModePage(state: state),
       WizardStep.fitModeSelection => FitModePage(state: state),
       WizardStep.mockupStyleSelection => MockupStylePage(state: state),
       WizardStep.reviewAndConfirm => ReviewPage(state: state),
@@ -91,6 +94,7 @@ class _WizardPageState extends State<WizardPage> {
       '↑↓ Move   ·   Space Toggle   ·   Enter Next   ·   Esc Back',
     WizardStep.resolutionSelection =>
       '↑↓ Move   ·   Space Toggle   ·   A Select all   ·   Enter Next   ·   Esc Back',
+    WizardStep.configModeSelection => '↑↓ Move   ·   Enter Next   ·   Esc Back',
     WizardStep.fitModeSelection => '↑↓ Move   ·   Enter Next   ·   Esc Back',
     WizardStep.mockupStyleSelection =>
       '↑↓ Move   ·   F Toggle format   ·   Enter Next   ·   Esc Back',
@@ -145,6 +149,21 @@ class _WizardPageState extends State<WizardPage> {
         }
         if (event.logicalKey == LogicalKey.enter) {
           _store.confirmResolutionStep();
+          return true;
+        }
+        return false;
+
+      case WizardStep.configModeSelection:
+        if (event.logicalKey == LogicalKey.arrowUp) {
+          _store.moveFocus(-1, _itemCountFor(state));
+          return true;
+        }
+        if (event.logicalKey == LogicalKey.arrowDown) {
+          _store.moveFocus(1, _itemCountFor(state));
+          return true;
+        }
+        if (event.logicalKey == LogicalKey.enter) {
+          _store.confirmConfigModeStep();
           return true;
         }
         return false;
@@ -205,7 +224,8 @@ class _WizardPageState extends State<WizardPage> {
 
   int _itemCountFor(WizardState state) => switch (state.step) {
     WizardStep.deviceTypeSelection => DeviceType.values.length,
-    WizardStep.resolutionSelection => state.availablePresets.length,
+    WizardStep.resolutionSelection => state.currentDevicePresets.length,
+    WizardStep.configModeSelection => ConfigMode.values.length,
     WizardStep.fitModeSelection => ResizeFit.values.length,
     WizardStep.mockupStyleSelection => MockupStyle.values.length,
     _ => 0,
@@ -221,14 +241,18 @@ class _WizardPageState extends State<WizardPage> {
     ),
     WizardStep.resolutionSelection => (
       'Screenshot Resizer',
-      'Step 3/6 · Resolutions',
+      'Step 3/7 · Resolutions',
     ),
-    WizardStep.fitModeSelection => ('Screenshot Resizer', 'Step 4/6 · Fit'),
+    WizardStep.configModeSelection => (
+      'Screenshot Resizer',
+      'Step 4/7 · Config Mode',
+    ),
+    WizardStep.fitModeSelection => ('Screenshot Resizer', 'Step 5/7 · Fit'),
     WizardStep.mockupStyleSelection => (
       'Screenshot Resizer',
-      'Step 5/6 · Style',
+      'Step 6/7 · Style',
     ),
-    WizardStep.reviewAndConfirm => ('Screenshot Resizer', 'Step 6/6 · Review'),
+    WizardStep.reviewAndConfirm => ('Screenshot Resizer', 'Step 7/7 · Review'),
     WizardStep.processing => ('Screenshot Resizer', 'Working...'),
     WizardStep.summary => ('Screenshot Resizer', 'Done'),
   };

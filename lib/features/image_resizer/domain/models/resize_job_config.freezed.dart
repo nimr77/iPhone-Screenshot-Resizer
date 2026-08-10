@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ResizeJobConfig {
 
- String get sourceFolder; String get outputFolder; List<ImageAsset> get images; List<DevicePreset> get targets; ResizeFit get fitMode; MockupStyle get mockupStyle; OutputImageFormat get outputFormat;
+ String get sourceFolder; String get outputFolder; List<ImageAsset> get images; List<ResizeTarget> get targets; OutputImageFormat get outputFormat;
 /// Create a copy of ResizeJobConfig
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ResizeJobConfigCopyWith<ResizeJobConfig> get copyWith => _$ResizeJobConfigCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ResizeJobConfig&&(identical(other.sourceFolder, sourceFolder) || other.sourceFolder == sourceFolder)&&(identical(other.outputFolder, outputFolder) || other.outputFolder == outputFolder)&&const DeepCollectionEquality().equals(other.images, images)&&const DeepCollectionEquality().equals(other.targets, targets)&&(identical(other.fitMode, fitMode) || other.fitMode == fitMode)&&(identical(other.mockupStyle, mockupStyle) || other.mockupStyle == mockupStyle)&&(identical(other.outputFormat, outputFormat) || other.outputFormat == outputFormat));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ResizeJobConfig&&(identical(other.sourceFolder, sourceFolder) || other.sourceFolder == sourceFolder)&&(identical(other.outputFolder, outputFolder) || other.outputFolder == outputFolder)&&const DeepCollectionEquality().equals(other.images, images)&&const DeepCollectionEquality().equals(other.targets, targets)&&(identical(other.outputFormat, outputFormat) || other.outputFormat == outputFormat));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,sourceFolder,outputFolder,const DeepCollectionEquality().hash(images),const DeepCollectionEquality().hash(targets),fitMode,mockupStyle,outputFormat);
+int get hashCode => Object.hash(runtimeType,sourceFolder,outputFolder,const DeepCollectionEquality().hash(images),const DeepCollectionEquality().hash(targets),outputFormat);
 
 @override
 String toString() {
-  return 'ResizeJobConfig(sourceFolder: $sourceFolder, outputFolder: $outputFolder, images: $images, targets: $targets, fitMode: $fitMode, mockupStyle: $mockupStyle, outputFormat: $outputFormat)';
+  return 'ResizeJobConfig(sourceFolder: $sourceFolder, outputFolder: $outputFolder, images: $images, targets: $targets, outputFormat: $outputFormat)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ResizeJobConfigCopyWith<$Res>  {
   factory $ResizeJobConfigCopyWith(ResizeJobConfig value, $Res Function(ResizeJobConfig) _then) = _$ResizeJobConfigCopyWithImpl;
 @useResult
 $Res call({
- String sourceFolder, String outputFolder, List<ImageAsset> images, List<DevicePreset> targets, ResizeFit fitMode, MockupStyle mockupStyle, OutputImageFormat outputFormat
+ String sourceFolder, String outputFolder, List<ImageAsset> images, List<ResizeTarget> targets, OutputImageFormat outputFormat
 });
 
 
@@ -62,15 +62,13 @@ class _$ResizeJobConfigCopyWithImpl<$Res>
 
 /// Create a copy of ResizeJobConfig
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? sourceFolder = null,Object? outputFolder = null,Object? images = null,Object? targets = null,Object? fitMode = null,Object? mockupStyle = null,Object? outputFormat = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? sourceFolder = null,Object? outputFolder = null,Object? images = null,Object? targets = null,Object? outputFormat = null,}) {
   return _then(_self.copyWith(
 sourceFolder: null == sourceFolder ? _self.sourceFolder : sourceFolder // ignore: cast_nullable_to_non_nullable
 as String,outputFolder: null == outputFolder ? _self.outputFolder : outputFolder // ignore: cast_nullable_to_non_nullable
 as String,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
 as List<ImageAsset>,targets: null == targets ? _self.targets : targets // ignore: cast_nullable_to_non_nullable
-as List<DevicePreset>,fitMode: null == fitMode ? _self.fitMode : fitMode // ignore: cast_nullable_to_non_nullable
-as ResizeFit,mockupStyle: null == mockupStyle ? _self.mockupStyle : mockupStyle // ignore: cast_nullable_to_non_nullable
-as MockupStyle,outputFormat: null == outputFormat ? _self.outputFormat : outputFormat // ignore: cast_nullable_to_non_nullable
+as List<ResizeTarget>,outputFormat: null == outputFormat ? _self.outputFormat : outputFormat // ignore: cast_nullable_to_non_nullable
 as OutputImageFormat,
   ));
 }
@@ -156,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String sourceFolder,  String outputFolder,  List<ImageAsset> images,  List<DevicePreset> targets,  ResizeFit fitMode,  MockupStyle mockupStyle,  OutputImageFormat outputFormat)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String sourceFolder,  String outputFolder,  List<ImageAsset> images,  List<ResizeTarget> targets,  OutputImageFormat outputFormat)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ResizeJobConfig() when $default != null:
-return $default(_that.sourceFolder,_that.outputFolder,_that.images,_that.targets,_that.fitMode,_that.mockupStyle,_that.outputFormat);case _:
+return $default(_that.sourceFolder,_that.outputFolder,_that.images,_that.targets,_that.outputFormat);case _:
   return orElse();
 
 }
@@ -177,10 +175,10 @@ return $default(_that.sourceFolder,_that.outputFolder,_that.images,_that.targets
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String sourceFolder,  String outputFolder,  List<ImageAsset> images,  List<DevicePreset> targets,  ResizeFit fitMode,  MockupStyle mockupStyle,  OutputImageFormat outputFormat)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String sourceFolder,  String outputFolder,  List<ImageAsset> images,  List<ResizeTarget> targets,  OutputImageFormat outputFormat)  $default,) {final _that = this;
 switch (_that) {
 case _ResizeJobConfig():
-return $default(_that.sourceFolder,_that.outputFolder,_that.images,_that.targets,_that.fitMode,_that.mockupStyle,_that.outputFormat);case _:
+return $default(_that.sourceFolder,_that.outputFolder,_that.images,_that.targets,_that.outputFormat);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +195,10 @@ return $default(_that.sourceFolder,_that.outputFolder,_that.images,_that.targets
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String sourceFolder,  String outputFolder,  List<ImageAsset> images,  List<DevicePreset> targets,  ResizeFit fitMode,  MockupStyle mockupStyle,  OutputImageFormat outputFormat)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String sourceFolder,  String outputFolder,  List<ImageAsset> images,  List<ResizeTarget> targets,  OutputImageFormat outputFormat)?  $default,) {final _that = this;
 switch (_that) {
 case _ResizeJobConfig() when $default != null:
-return $default(_that.sourceFolder,_that.outputFolder,_that.images,_that.targets,_that.fitMode,_that.mockupStyle,_that.outputFormat);case _:
+return $default(_that.sourceFolder,_that.outputFolder,_that.images,_that.targets,_that.outputFormat);case _:
   return null;
 
 }
@@ -212,7 +210,7 @@ return $default(_that.sourceFolder,_that.outputFolder,_that.images,_that.targets
 
 
 class _ResizeJobConfig extends ResizeJobConfig {
-  const _ResizeJobConfig({required this.sourceFolder, required this.outputFolder, required final  List<ImageAsset> images, required final  List<DevicePreset> targets, required this.fitMode, required this.mockupStyle, required this.outputFormat}): _images = images,_targets = targets,super._();
+  const _ResizeJobConfig({required this.sourceFolder, required this.outputFolder, required final  List<ImageAsset> images, required final  List<ResizeTarget> targets, required this.outputFormat}): _images = images,_targets = targets,super._();
   
 
 @override final  String sourceFolder;
@@ -224,15 +222,13 @@ class _ResizeJobConfig extends ResizeJobConfig {
   return EqualUnmodifiableListView(_images);
 }
 
- final  List<DevicePreset> _targets;
-@override List<DevicePreset> get targets {
+ final  List<ResizeTarget> _targets;
+@override List<ResizeTarget> get targets {
   if (_targets is EqualUnmodifiableListView) return _targets;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_targets);
 }
 
-@override final  ResizeFit fitMode;
-@override final  MockupStyle mockupStyle;
 @override final  OutputImageFormat outputFormat;
 
 /// Create a copy of ResizeJobConfig
@@ -245,16 +241,16 @@ _$ResizeJobConfigCopyWith<_ResizeJobConfig> get copyWith => __$ResizeJobConfigCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ResizeJobConfig&&(identical(other.sourceFolder, sourceFolder) || other.sourceFolder == sourceFolder)&&(identical(other.outputFolder, outputFolder) || other.outputFolder == outputFolder)&&const DeepCollectionEquality().equals(other._images, _images)&&const DeepCollectionEquality().equals(other._targets, _targets)&&(identical(other.fitMode, fitMode) || other.fitMode == fitMode)&&(identical(other.mockupStyle, mockupStyle) || other.mockupStyle == mockupStyle)&&(identical(other.outputFormat, outputFormat) || other.outputFormat == outputFormat));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ResizeJobConfig&&(identical(other.sourceFolder, sourceFolder) || other.sourceFolder == sourceFolder)&&(identical(other.outputFolder, outputFolder) || other.outputFolder == outputFolder)&&const DeepCollectionEquality().equals(other._images, _images)&&const DeepCollectionEquality().equals(other._targets, _targets)&&(identical(other.outputFormat, outputFormat) || other.outputFormat == outputFormat));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,sourceFolder,outputFolder,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_targets),fitMode,mockupStyle,outputFormat);
+int get hashCode => Object.hash(runtimeType,sourceFolder,outputFolder,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_targets),outputFormat);
 
 @override
 String toString() {
-  return 'ResizeJobConfig(sourceFolder: $sourceFolder, outputFolder: $outputFolder, images: $images, targets: $targets, fitMode: $fitMode, mockupStyle: $mockupStyle, outputFormat: $outputFormat)';
+  return 'ResizeJobConfig(sourceFolder: $sourceFolder, outputFolder: $outputFolder, images: $images, targets: $targets, outputFormat: $outputFormat)';
 }
 
 
@@ -265,7 +261,7 @@ abstract mixin class _$ResizeJobConfigCopyWith<$Res> implements $ResizeJobConfig
   factory _$ResizeJobConfigCopyWith(_ResizeJobConfig value, $Res Function(_ResizeJobConfig) _then) = __$ResizeJobConfigCopyWithImpl;
 @override @useResult
 $Res call({
- String sourceFolder, String outputFolder, List<ImageAsset> images, List<DevicePreset> targets, ResizeFit fitMode, MockupStyle mockupStyle, OutputImageFormat outputFormat
+ String sourceFolder, String outputFolder, List<ImageAsset> images, List<ResizeTarget> targets, OutputImageFormat outputFormat
 });
 
 
@@ -282,15 +278,13 @@ class __$ResizeJobConfigCopyWithImpl<$Res>
 
 /// Create a copy of ResizeJobConfig
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? sourceFolder = null,Object? outputFolder = null,Object? images = null,Object? targets = null,Object? fitMode = null,Object? mockupStyle = null,Object? outputFormat = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? sourceFolder = null,Object? outputFolder = null,Object? images = null,Object? targets = null,Object? outputFormat = null,}) {
   return _then(_ResizeJobConfig(
 sourceFolder: null == sourceFolder ? _self.sourceFolder : sourceFolder // ignore: cast_nullable_to_non_nullable
 as String,outputFolder: null == outputFolder ? _self.outputFolder : outputFolder // ignore: cast_nullable_to_non_nullable
 as String,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
 as List<ImageAsset>,targets: null == targets ? _self._targets : targets // ignore: cast_nullable_to_non_nullable
-as List<DevicePreset>,fitMode: null == fitMode ? _self.fitMode : fitMode // ignore: cast_nullable_to_non_nullable
-as ResizeFit,mockupStyle: null == mockupStyle ? _self.mockupStyle : mockupStyle // ignore: cast_nullable_to_non_nullable
-as MockupStyle,outputFormat: null == outputFormat ? _self.outputFormat : outputFormat // ignore: cast_nullable_to_non_nullable
+as List<ResizeTarget>,outputFormat: null == outputFormat ? _self.outputFormat : outputFormat // ignore: cast_nullable_to_non_nullable
 as OutputImageFormat,
   ));
 }

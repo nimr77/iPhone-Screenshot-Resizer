@@ -1,6 +1,7 @@
 import 'package:nocterm/nocterm.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../domain/enums/config_mode.dart';
 import '../state/wizard_state.dart';
 
 /// Step 6: final summary before the resize job actually starts.
@@ -16,11 +17,18 @@ class ReviewPage extends StatelessComponent {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _row('Source folder', state.folderPath),
-        _row('Output folder', state.outputFolder),
+        _row('Output folder', '${state.outputFolder} (grouped by device)'),
         _row('Screenshots', '${state.images.length} image(s)'),
         _row('Target resolutions', '${state.selectedPresets.length} preset(s)'),
-        _row('Fit mode', state.fitMode.label),
-        _row('Mockup style', state.mockupStyle.label),
+        if (state.configMode == ConfigMode.single) ...[
+          _row('Fit mode', state.fitMode.label),
+          _row('Mockup style', state.mockupStyle.label),
+        ] else
+          for (final type in state.orderedSelectedDeviceTypes)
+            _row(
+              type.label,
+              '${state.fitModeFor(type).label} · ${state.mockupStyleFor(type).label}',
+            ),
         _row('Output format', state.outputFormat.label),
         const SizedBox(height: 1),
         Text(

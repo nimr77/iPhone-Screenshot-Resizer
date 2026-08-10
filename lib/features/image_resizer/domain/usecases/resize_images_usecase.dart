@@ -20,14 +20,21 @@ class ResizeImagesUseCase {
     var completed = 0;
 
     for (final target in config.targets) {
+      // Group exported files by device type, e.g. `<output>/iphone/`.
+      final deviceFolder = _fileSystemRepository.joinPath([
+        config.outputFolder,
+        target.preset.type.folderSlug,
+      ]);
+      _fileSystemRepository.ensureDirectory(deviceFolder);
+
       for (final image in config.images) {
         final outcome = await _imageRepository.resize(
           source: image,
-          target: target,
-          fitMode: config.fitMode,
-          mockupStyle: config.mockupStyle,
+          target: target.preset,
+          fitMode: target.fitMode,
+          mockupStyle: target.mockupStyle,
           outputFormat: config.outputFormat,
-          outputFolder: config.outputFolder,
+          outputFolder: deviceFolder,
         );
 
         outcomes.add(outcome);
@@ -36,7 +43,7 @@ class ResizeImagesUseCase {
         yield ResizeProgress(
           completed: completed,
           total: total,
-          currentLabel: '${image.fileName} → ${target.displayName}',
+          currentLabel: '${image.fileName} → ${target.preset.displayName}',
           outcomes: List.unmodifiable(outcomes),
         );
       }

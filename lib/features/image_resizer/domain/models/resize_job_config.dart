@@ -1,23 +1,21 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../device_catalog/domain/models/device_preset.dart';
-import '../enums/mockup_style.dart';
 import '../enums/output_image_format.dart';
-import '../enums/resize_fit.dart';
 import 'image_asset.dart';
+import 'resize_target.dart';
 
 part 'resize_job_config.freezed.dart';
 
-/// Everything needed to run a batch resize job end to end.
+/// Everything needed to run a batch resize job end to end. Each [targets]
+/// entry already carries its own resolved fit mode & mockup style, so a
+/// single job can mix a per-device config with a shared one.
 @freezed
 abstract class ResizeJobConfig with _$ResizeJobConfig {
   const factory ResizeJobConfig({
     required String sourceFolder,
     required String outputFolder,
     required List<ImageAsset> images,
-    required List<DevicePreset> targets,
-    required ResizeFit fitMode,
-    required MockupStyle mockupStyle,
+    required List<ResizeTarget> targets,
     required OutputImageFormat outputFormat,
   }) = _ResizeJobConfig;
 

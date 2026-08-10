@@ -3,6 +3,7 @@ enum WizardStep {
   folderInput,
   deviceTypeSelection,
   resolutionSelection,
+  configModeSelection,
   fitModeSelection,
   mockupStyleSelection,
   reviewAndConfirm,

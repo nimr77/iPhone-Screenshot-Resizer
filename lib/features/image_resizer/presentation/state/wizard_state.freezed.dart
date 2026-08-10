@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$WizardState {
 
- WizardStep get step; String get folderPath; String get outputFolder; String? get folderError; List<ImageAsset> get images; Set<DeviceType> get selectedDeviceTypes; Set<String> get selectedPresetIds; List<DevicePreset> get availablePresets; ResizeFit get fitMode; MockupStyle get mockupStyle; OutputImageFormat get outputFormat; ResizeProgress? get progress; String? get errorMessage; int get focusedIndex;
+ WizardStep get step; String get folderPath; String get outputFolder; String? get folderError; List<ImageAsset> get images; Set<DeviceType> get selectedDeviceTypes; Set<String> get selectedPresetIds; List<DevicePreset> get availablePresets; int get resolutionDeviceIndex; ResizeFit get fitMode; MockupStyle get mockupStyle; OutputImageFormat get outputFormat; ConfigMode get configMode; Map<DeviceType, ResizeFit> get perDeviceFitMode; Map<DeviceType, MockupStyle> get perDeviceMockupStyle; int get configDeviceIndex; ResizeProgress? get progress; String? get errorMessage; int get focusedIndex;
 /// Create a copy of WizardState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $WizardStateCopyWith<WizardState> get copyWith => _$WizardStateCopyWithImpl<Wiza
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WizardState&&(identical(other.step, step) || other.step == step)&&(identical(other.folderPath, folderPath) || other.folderPath == folderPath)&&(identical(other.outputFolder, outputFolder) || other.outputFolder == outputFolder)&&(identical(other.folderError, folderError) || other.folderError == folderError)&&const DeepCollectionEquality().equals(other.images, images)&&const DeepCollectionEquality().equals(other.selectedDeviceTypes, selectedDeviceTypes)&&const DeepCollectionEquality().equals(other.selectedPresetIds, selectedPresetIds)&&const DeepCollectionEquality().equals(other.availablePresets, availablePresets)&&(identical(other.fitMode, fitMode) || other.fitMode == fitMode)&&(identical(other.mockupStyle, mockupStyle) || other.mockupStyle == mockupStyle)&&(identical(other.outputFormat, outputFormat) || other.outputFormat == outputFormat)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.focusedIndex, focusedIndex) || other.focusedIndex == focusedIndex));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WizardState&&(identical(other.step, step) || other.step == step)&&(identical(other.folderPath, folderPath) || other.folderPath == folderPath)&&(identical(other.outputFolder, outputFolder) || other.outputFolder == outputFolder)&&(identical(other.folderError, folderError) || other.folderError == folderError)&&const DeepCollectionEquality().equals(other.images, images)&&const DeepCollectionEquality().equals(other.selectedDeviceTypes, selectedDeviceTypes)&&const DeepCollectionEquality().equals(other.selectedPresetIds, selectedPresetIds)&&const DeepCollectionEquality().equals(other.availablePresets, availablePresets)&&(identical(other.resolutionDeviceIndex, resolutionDeviceIndex) || other.resolutionDeviceIndex == resolutionDeviceIndex)&&(identical(other.fitMode, fitMode) || other.fitMode == fitMode)&&(identical(other.mockupStyle, mockupStyle) || other.mockupStyle == mockupStyle)&&(identical(other.outputFormat, outputFormat) || other.outputFormat == outputFormat)&&(identical(other.configMode, configMode) || other.configMode == configMode)&&const DeepCollectionEquality().equals(other.perDeviceFitMode, perDeviceFitMode)&&const DeepCollectionEquality().equals(other.perDeviceMockupStyle, perDeviceMockupStyle)&&(identical(other.configDeviceIndex, configDeviceIndex) || other.configDeviceIndex == configDeviceIndex)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.focusedIndex, focusedIndex) || other.focusedIndex == focusedIndex));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,step,folderPath,outputFolder,folderError,const DeepCollectionEquality().hash(images),const DeepCollectionEquality().hash(selectedDeviceTypes),const DeepCollectionEquality().hash(selectedPresetIds),const DeepCollectionEquality().hash(availablePresets),fitMode,mockupStyle,outputFormat,progress,errorMessage,focusedIndex);
+int get hashCode => Object.hashAll([runtimeType,step,folderPath,outputFolder,folderError,const DeepCollectionEquality().hash(images),const DeepCollectionEquality().hash(selectedDeviceTypes),const DeepCollectionEquality().hash(selectedPresetIds),const DeepCollectionEquality().hash(availablePresets),resolutionDeviceIndex,fitMode,mockupStyle,outputFormat,configMode,const DeepCollectionEquality().hash(perDeviceFitMode),const DeepCollectionEquality().hash(perDeviceMockupStyle),configDeviceIndex,progress,errorMessage,focusedIndex]);
 
 @override
 String toString() {
-  return 'WizardState(step: $step, folderPath: $folderPath, outputFolder: $outputFolder, folderError: $folderError, images: $images, selectedDeviceTypes: $selectedDeviceTypes, selectedPresetIds: $selectedPresetIds, availablePresets: $availablePresets, fitMode: $fitMode, mockupStyle: $mockupStyle, outputFormat: $outputFormat, progress: $progress, errorMessage: $errorMessage, focusedIndex: $focusedIndex)';
+  return 'WizardState(step: $step, folderPath: $folderPath, outputFolder: $outputFolder, folderError: $folderError, images: $images, selectedDeviceTypes: $selectedDeviceTypes, selectedPresetIds: $selectedPresetIds, availablePresets: $availablePresets, resolutionDeviceIndex: $resolutionDeviceIndex, fitMode: $fitMode, mockupStyle: $mockupStyle, outputFormat: $outputFormat, configMode: $configMode, perDeviceFitMode: $perDeviceFitMode, perDeviceMockupStyle: $perDeviceMockupStyle, configDeviceIndex: $configDeviceIndex, progress: $progress, errorMessage: $errorMessage, focusedIndex: $focusedIndex)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $WizardStateCopyWith<$Res>  {
   factory $WizardStateCopyWith(WizardState value, $Res Function(WizardState) _then) = _$WizardStateCopyWithImpl;
 @useResult
 $Res call({
- WizardStep step, String folderPath, String outputFolder, String? folderError, List<ImageAsset> images, Set<DeviceType> selectedDeviceTypes, Set<String> selectedPresetIds, List<DevicePreset> availablePresets, ResizeFit fitMode, MockupStyle mockupStyle, OutputImageFormat outputFormat, ResizeProgress? progress, String? errorMessage, int focusedIndex
+ WizardStep step, String folderPath, String outputFolder, String? folderError, List<ImageAsset> images, Set<DeviceType> selectedDeviceTypes, Set<String> selectedPresetIds, List<DevicePreset> availablePresets, int resolutionDeviceIndex, ResizeFit fitMode, MockupStyle mockupStyle, OutputImageFormat outputFormat, ConfigMode configMode, Map<DeviceType, ResizeFit> perDeviceFitMode, Map<DeviceType, MockupStyle> perDeviceMockupStyle, int configDeviceIndex, ResizeProgress? progress, String? errorMessage, int focusedIndex
 });
 
 
@@ -62,7 +62,7 @@ class _$WizardStateCopyWithImpl<$Res>
 
 /// Create a copy of WizardState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? step = null,Object? folderPath = null,Object? outputFolder = null,Object? folderError = freezed,Object? images = null,Object? selectedDeviceTypes = null,Object? selectedPresetIds = null,Object? availablePresets = null,Object? fitMode = null,Object? mockupStyle = null,Object? outputFormat = null,Object? progress = freezed,Object? errorMessage = freezed,Object? focusedIndex = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? step = null,Object? folderPath = null,Object? outputFolder = null,Object? folderError = freezed,Object? images = null,Object? selectedDeviceTypes = null,Object? selectedPresetIds = null,Object? availablePresets = null,Object? resolutionDeviceIndex = null,Object? fitMode = null,Object? mockupStyle = null,Object? outputFormat = null,Object? configMode = null,Object? perDeviceFitMode = null,Object? perDeviceMockupStyle = null,Object? configDeviceIndex = null,Object? progress = freezed,Object? errorMessage = freezed,Object? focusedIndex = null,}) {
   return _then(_self.copyWith(
 step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
 as WizardStep,folderPath: null == folderPath ? _self.folderPath : folderPath // ignore: cast_nullable_to_non_nullable
@@ -72,10 +72,15 @@ as String?,images: null == images ? _self.images : images // ignore: cast_nullab
 as List<ImageAsset>,selectedDeviceTypes: null == selectedDeviceTypes ? _self.selectedDeviceTypes : selectedDeviceTypes // ignore: cast_nullable_to_non_nullable
 as Set<DeviceType>,selectedPresetIds: null == selectedPresetIds ? _self.selectedPresetIds : selectedPresetIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,availablePresets: null == availablePresets ? _self.availablePresets : availablePresets // ignore: cast_nullable_to_non_nullable
-as List<DevicePreset>,fitMode: null == fitMode ? _self.fitMode : fitMode // ignore: cast_nullable_to_non_nullable
+as List<DevicePreset>,resolutionDeviceIndex: null == resolutionDeviceIndex ? _self.resolutionDeviceIndex : resolutionDeviceIndex // ignore: cast_nullable_to_non_nullable
+as int,fitMode: null == fitMode ? _self.fitMode : fitMode // ignore: cast_nullable_to_non_nullable
 as ResizeFit,mockupStyle: null == mockupStyle ? _self.mockupStyle : mockupStyle // ignore: cast_nullable_to_non_nullable
 as MockupStyle,outputFormat: null == outputFormat ? _self.outputFormat : outputFormat // ignore: cast_nullable_to_non_nullable
-as OutputImageFormat,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
+as OutputImageFormat,configMode: null == configMode ? _self.configMode : configMode // ignore: cast_nullable_to_non_nullable
+as ConfigMode,perDeviceFitMode: null == perDeviceFitMode ? _self.perDeviceFitMode : perDeviceFitMode // ignore: cast_nullable_to_non_nullable
+as Map<DeviceType, ResizeFit>,perDeviceMockupStyle: null == perDeviceMockupStyle ? _self.perDeviceMockupStyle : perDeviceMockupStyle // ignore: cast_nullable_to_non_nullable
+as Map<DeviceType, MockupStyle>,configDeviceIndex: null == configDeviceIndex ? _self.configDeviceIndex : configDeviceIndex // ignore: cast_nullable_to_non_nullable
+as int,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as ResizeProgress?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,focusedIndex: null == focusedIndex ? _self.focusedIndex : focusedIndex // ignore: cast_nullable_to_non_nullable
 as int,
@@ -175,10 +180,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( WizardStep step,  String folderPath,  String outputFolder,  String? folderError,  List<ImageAsset> images,  Set<DeviceType> selectedDeviceTypes,  Set<String> selectedPresetIds,  List<DevicePreset> availablePresets,  ResizeFit fitMode,  MockupStyle mockupStyle,  OutputImageFormat outputFormat,  ResizeProgress? progress,  String? errorMessage,  int focusedIndex)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( WizardStep step,  String folderPath,  String outputFolder,  String? folderError,  List<ImageAsset> images,  Set<DeviceType> selectedDeviceTypes,  Set<String> selectedPresetIds,  List<DevicePreset> availablePresets,  int resolutionDeviceIndex,  ResizeFit fitMode,  MockupStyle mockupStyle,  OutputImageFormat outputFormat,  ConfigMode configMode,  Map<DeviceType, ResizeFit> perDeviceFitMode,  Map<DeviceType, MockupStyle> perDeviceMockupStyle,  int configDeviceIndex,  ResizeProgress? progress,  String? errorMessage,  int focusedIndex)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WizardState() when $default != null:
-return $default(_that.step,_that.folderPath,_that.outputFolder,_that.folderError,_that.images,_that.selectedDeviceTypes,_that.selectedPresetIds,_that.availablePresets,_that.fitMode,_that.mockupStyle,_that.outputFormat,_that.progress,_that.errorMessage,_that.focusedIndex);case _:
+return $default(_that.step,_that.folderPath,_that.outputFolder,_that.folderError,_that.images,_that.selectedDeviceTypes,_that.selectedPresetIds,_that.availablePresets,_that.resolutionDeviceIndex,_that.fitMode,_that.mockupStyle,_that.outputFormat,_that.configMode,_that.perDeviceFitMode,_that.perDeviceMockupStyle,_that.configDeviceIndex,_that.progress,_that.errorMessage,_that.focusedIndex);case _:
   return orElse();
 
 }
@@ -196,10 +201,10 @@ return $default(_that.step,_that.folderPath,_that.outputFolder,_that.folderError
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( WizardStep step,  String folderPath,  String outputFolder,  String? folderError,  List<ImageAsset> images,  Set<DeviceType> selectedDeviceTypes,  Set<String> selectedPresetIds,  List<DevicePreset> availablePresets,  ResizeFit fitMode,  MockupStyle mockupStyle,  OutputImageFormat outputFormat,  ResizeProgress? progress,  String? errorMessage,  int focusedIndex)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( WizardStep step,  String folderPath,  String outputFolder,  String? folderError,  List<ImageAsset> images,  Set<DeviceType> selectedDeviceTypes,  Set<String> selectedPresetIds,  List<DevicePreset> availablePresets,  int resolutionDeviceIndex,  ResizeFit fitMode,  MockupStyle mockupStyle,  OutputImageFormat outputFormat,  ConfigMode configMode,  Map<DeviceType, ResizeFit> perDeviceFitMode,  Map<DeviceType, MockupStyle> perDeviceMockupStyle,  int configDeviceIndex,  ResizeProgress? progress,  String? errorMessage,  int focusedIndex)  $default,) {final _that = this;
 switch (_that) {
 case _WizardState():
-return $default(_that.step,_that.folderPath,_that.outputFolder,_that.folderError,_that.images,_that.selectedDeviceTypes,_that.selectedPresetIds,_that.availablePresets,_that.fitMode,_that.mockupStyle,_that.outputFormat,_that.progress,_that.errorMessage,_that.focusedIndex);case _:
+return $default(_that.step,_that.folderPath,_that.outputFolder,_that.folderError,_that.images,_that.selectedDeviceTypes,_that.selectedPresetIds,_that.availablePresets,_that.resolutionDeviceIndex,_that.fitMode,_that.mockupStyle,_that.outputFormat,_that.configMode,_that.perDeviceFitMode,_that.perDeviceMockupStyle,_that.configDeviceIndex,_that.progress,_that.errorMessage,_that.focusedIndex);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -216,10 +221,10 @@ return $default(_that.step,_that.folderPath,_that.outputFolder,_that.folderError
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( WizardStep step,  String folderPath,  String outputFolder,  String? folderError,  List<ImageAsset> images,  Set<DeviceType> selectedDeviceTypes,  Set<String> selectedPresetIds,  List<DevicePreset> availablePresets,  ResizeFit fitMode,  MockupStyle mockupStyle,  OutputImageFormat outputFormat,  ResizeProgress? progress,  String? errorMessage,  int focusedIndex)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( WizardStep step,  String folderPath,  String outputFolder,  String? folderError,  List<ImageAsset> images,  Set<DeviceType> selectedDeviceTypes,  Set<String> selectedPresetIds,  List<DevicePreset> availablePresets,  int resolutionDeviceIndex,  ResizeFit fitMode,  MockupStyle mockupStyle,  OutputImageFormat outputFormat,  ConfigMode configMode,  Map<DeviceType, ResizeFit> perDeviceFitMode,  Map<DeviceType, MockupStyle> perDeviceMockupStyle,  int configDeviceIndex,  ResizeProgress? progress,  String? errorMessage,  int focusedIndex)?  $default,) {final _that = this;
 switch (_that) {
 case _WizardState() when $default != null:
-return $default(_that.step,_that.folderPath,_that.outputFolder,_that.folderError,_that.images,_that.selectedDeviceTypes,_that.selectedPresetIds,_that.availablePresets,_that.fitMode,_that.mockupStyle,_that.outputFormat,_that.progress,_that.errorMessage,_that.focusedIndex);case _:
+return $default(_that.step,_that.folderPath,_that.outputFolder,_that.folderError,_that.images,_that.selectedDeviceTypes,_that.selectedPresetIds,_that.availablePresets,_that.resolutionDeviceIndex,_that.fitMode,_that.mockupStyle,_that.outputFormat,_that.configMode,_that.perDeviceFitMode,_that.perDeviceMockupStyle,_that.configDeviceIndex,_that.progress,_that.errorMessage,_that.focusedIndex);case _:
   return null;
 
 }
@@ -231,7 +236,7 @@ return $default(_that.step,_that.folderPath,_that.outputFolder,_that.folderError
 
 
 class _WizardState extends WizardState {
-  const _WizardState({required this.step, required this.folderPath, required this.outputFolder, this.folderError, required final  List<ImageAsset> images, required final  Set<DeviceType> selectedDeviceTypes, required final  Set<String> selectedPresetIds, required final  List<DevicePreset> availablePresets, required this.fitMode, required this.mockupStyle, required this.outputFormat, this.progress, this.errorMessage, required this.focusedIndex}): _images = images,_selectedDeviceTypes = selectedDeviceTypes,_selectedPresetIds = selectedPresetIds,_availablePresets = availablePresets,super._();
+  const _WizardState({required this.step, required this.folderPath, required this.outputFolder, this.folderError, required final  List<ImageAsset> images, required final  Set<DeviceType> selectedDeviceTypes, required final  Set<String> selectedPresetIds, required final  List<DevicePreset> availablePresets, required this.resolutionDeviceIndex, required this.fitMode, required this.mockupStyle, required this.outputFormat, required this.configMode, required final  Map<DeviceType, ResizeFit> perDeviceFitMode, required final  Map<DeviceType, MockupStyle> perDeviceMockupStyle, required this.configDeviceIndex, this.progress, this.errorMessage, required this.focusedIndex}): _images = images,_selectedDeviceTypes = selectedDeviceTypes,_selectedPresetIds = selectedPresetIds,_availablePresets = availablePresets,_perDeviceFitMode = perDeviceFitMode,_perDeviceMockupStyle = perDeviceMockupStyle,super._();
   
 
 @override final  WizardStep step;
@@ -266,9 +271,26 @@ class _WizardState extends WizardState {
   return EqualUnmodifiableListView(_availablePresets);
 }
 
+@override final  int resolutionDeviceIndex;
 @override final  ResizeFit fitMode;
 @override final  MockupStyle mockupStyle;
 @override final  OutputImageFormat outputFormat;
+@override final  ConfigMode configMode;
+ final  Map<DeviceType, ResizeFit> _perDeviceFitMode;
+@override Map<DeviceType, ResizeFit> get perDeviceFitMode {
+  if (_perDeviceFitMode is EqualUnmodifiableMapView) return _perDeviceFitMode;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_perDeviceFitMode);
+}
+
+ final  Map<DeviceType, MockupStyle> _perDeviceMockupStyle;
+@override Map<DeviceType, MockupStyle> get perDeviceMockupStyle {
+  if (_perDeviceMockupStyle is EqualUnmodifiableMapView) return _perDeviceMockupStyle;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_perDeviceMockupStyle);
+}
+
+@override final  int configDeviceIndex;
 @override final  ResizeProgress? progress;
 @override final  String? errorMessage;
 @override final  int focusedIndex;
@@ -283,16 +305,16 @@ _$WizardStateCopyWith<_WizardState> get copyWith => __$WizardStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WizardState&&(identical(other.step, step) || other.step == step)&&(identical(other.folderPath, folderPath) || other.folderPath == folderPath)&&(identical(other.outputFolder, outputFolder) || other.outputFolder == outputFolder)&&(identical(other.folderError, folderError) || other.folderError == folderError)&&const DeepCollectionEquality().equals(other._images, _images)&&const DeepCollectionEquality().equals(other._selectedDeviceTypes, _selectedDeviceTypes)&&const DeepCollectionEquality().equals(other._selectedPresetIds, _selectedPresetIds)&&const DeepCollectionEquality().equals(other._availablePresets, _availablePresets)&&(identical(other.fitMode, fitMode) || other.fitMode == fitMode)&&(identical(other.mockupStyle, mockupStyle) || other.mockupStyle == mockupStyle)&&(identical(other.outputFormat, outputFormat) || other.outputFormat == outputFormat)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.focusedIndex, focusedIndex) || other.focusedIndex == focusedIndex));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WizardState&&(identical(other.step, step) || other.step == step)&&(identical(other.folderPath, folderPath) || other.folderPath == folderPath)&&(identical(other.outputFolder, outputFolder) || other.outputFolder == outputFolder)&&(identical(other.folderError, folderError) || other.folderError == folderError)&&const DeepCollectionEquality().equals(other._images, _images)&&const DeepCollectionEquality().equals(other._selectedDeviceTypes, _selectedDeviceTypes)&&const DeepCollectionEquality().equals(other._selectedPresetIds, _selectedPresetIds)&&const DeepCollectionEquality().equals(other._availablePresets, _availablePresets)&&(identical(other.resolutionDeviceIndex, resolutionDeviceIndex) || other.resolutionDeviceIndex == resolutionDeviceIndex)&&(identical(other.fitMode, fitMode) || other.fitMode == fitMode)&&(identical(other.mockupStyle, mockupStyle) || other.mockupStyle == mockupStyle)&&(identical(other.outputFormat, outputFormat) || other.outputFormat == outputFormat)&&(identical(other.configMode, configMode) || other.configMode == configMode)&&const DeepCollectionEquality().equals(other._perDeviceFitMode, _perDeviceFitMode)&&const DeepCollectionEquality().equals(other._perDeviceMockupStyle, _perDeviceMockupStyle)&&(identical(other.configDeviceIndex, configDeviceIndex) || other.configDeviceIndex == configDeviceIndex)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.focusedIndex, focusedIndex) || other.focusedIndex == focusedIndex));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,step,folderPath,outputFolder,folderError,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_selectedDeviceTypes),const DeepCollectionEquality().hash(_selectedPresetIds),const DeepCollectionEquality().hash(_availablePresets),fitMode,mockupStyle,outputFormat,progress,errorMessage,focusedIndex);
+int get hashCode => Object.hashAll([runtimeType,step,folderPath,outputFolder,folderError,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_selectedDeviceTypes),const DeepCollectionEquality().hash(_selectedPresetIds),const DeepCollectionEquality().hash(_availablePresets),resolutionDeviceIndex,fitMode,mockupStyle,outputFormat,configMode,const DeepCollectionEquality().hash(_perDeviceFitMode),const DeepCollectionEquality().hash(_perDeviceMockupStyle),configDeviceIndex,progress,errorMessage,focusedIndex]);
 
 @override
 String toString() {
-  return 'WizardState(step: $step, folderPath: $folderPath, outputFolder: $outputFolder, folderError: $folderError, images: $images, selectedDeviceTypes: $selectedDeviceTypes, selectedPresetIds: $selectedPresetIds, availablePresets: $availablePresets, fitMode: $fitMode, mockupStyle: $mockupStyle, outputFormat: $outputFormat, progress: $progress, errorMessage: $errorMessage, focusedIndex: $focusedIndex)';
+  return 'WizardState(step: $step, folderPath: $folderPath, outputFolder: $outputFolder, folderError: $folderError, images: $images, selectedDeviceTypes: $selectedDeviceTypes, selectedPresetIds: $selectedPresetIds, availablePresets: $availablePresets, resolutionDeviceIndex: $resolutionDeviceIndex, fitMode: $fitMode, mockupStyle: $mockupStyle, outputFormat: $outputFormat, configMode: $configMode, perDeviceFitMode: $perDeviceFitMode, perDeviceMockupStyle: $perDeviceMockupStyle, configDeviceIndex: $configDeviceIndex, progress: $progress, errorMessage: $errorMessage, focusedIndex: $focusedIndex)';
 }
 
 
@@ -303,7 +325,7 @@ abstract mixin class _$WizardStateCopyWith<$Res> implements $WizardStateCopyWith
   factory _$WizardStateCopyWith(_WizardState value, $Res Function(_WizardState) _then) = __$WizardStateCopyWithImpl;
 @override @useResult
 $Res call({
- WizardStep step, String folderPath, String outputFolder, String? folderError, List<ImageAsset> images, Set<DeviceType> selectedDeviceTypes, Set<String> selectedPresetIds, List<DevicePreset> availablePresets, ResizeFit fitMode, MockupStyle mockupStyle, OutputImageFormat outputFormat, ResizeProgress? progress, String? errorMessage, int focusedIndex
+ WizardStep step, String folderPath, String outputFolder, String? folderError, List<ImageAsset> images, Set<DeviceType> selectedDeviceTypes, Set<String> selectedPresetIds, List<DevicePreset> availablePresets, int resolutionDeviceIndex, ResizeFit fitMode, MockupStyle mockupStyle, OutputImageFormat outputFormat, ConfigMode configMode, Map<DeviceType, ResizeFit> perDeviceFitMode, Map<DeviceType, MockupStyle> perDeviceMockupStyle, int configDeviceIndex, ResizeProgress? progress, String? errorMessage, int focusedIndex
 });
 
 
@@ -320,7 +342,7 @@ class __$WizardStateCopyWithImpl<$Res>
 
 /// Create a copy of WizardState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? step = null,Object? folderPath = null,Object? outputFolder = null,Object? folderError = freezed,Object? images = null,Object? selectedDeviceTypes = null,Object? selectedPresetIds = null,Object? availablePresets = null,Object? fitMode = null,Object? mockupStyle = null,Object? outputFormat = null,Object? progress = freezed,Object? errorMessage = freezed,Object? focusedIndex = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? step = null,Object? folderPath = null,Object? outputFolder = null,Object? folderError = freezed,Object? images = null,Object? selectedDeviceTypes = null,Object? selectedPresetIds = null,Object? availablePresets = null,Object? resolutionDeviceIndex = null,Object? fitMode = null,Object? mockupStyle = null,Object? outputFormat = null,Object? configMode = null,Object? perDeviceFitMode = null,Object? perDeviceMockupStyle = null,Object? configDeviceIndex = null,Object? progress = freezed,Object? errorMessage = freezed,Object? focusedIndex = null,}) {
   return _then(_WizardState(
 step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
 as WizardStep,folderPath: null == folderPath ? _self.folderPath : folderPath // ignore: cast_nullable_to_non_nullable
@@ -330,10 +352,15 @@ as String?,images: null == images ? _self._images : images // ignore: cast_nulla
 as List<ImageAsset>,selectedDeviceTypes: null == selectedDeviceTypes ? _self._selectedDeviceTypes : selectedDeviceTypes // ignore: cast_nullable_to_non_nullable
 as Set<DeviceType>,selectedPresetIds: null == selectedPresetIds ? _self._selectedPresetIds : selectedPresetIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,availablePresets: null == availablePresets ? _self._availablePresets : availablePresets // ignore: cast_nullable_to_non_nullable
-as List<DevicePreset>,fitMode: null == fitMode ? _self.fitMode : fitMode // ignore: cast_nullable_to_non_nullable
+as List<DevicePreset>,resolutionDeviceIndex: null == resolutionDeviceIndex ? _self.resolutionDeviceIndex : resolutionDeviceIndex // ignore: cast_nullable_to_non_nullable
+as int,fitMode: null == fitMode ? _self.fitMode : fitMode // ignore: cast_nullable_to_non_nullable
 as ResizeFit,mockupStyle: null == mockupStyle ? _self.mockupStyle : mockupStyle // ignore: cast_nullable_to_non_nullable
 as MockupStyle,outputFormat: null == outputFormat ? _self.outputFormat : outputFormat // ignore: cast_nullable_to_non_nullable
-as OutputImageFormat,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
+as OutputImageFormat,configMode: null == configMode ? _self.configMode : configMode // ignore: cast_nullable_to_non_nullable
+as ConfigMode,perDeviceFitMode: null == perDeviceFitMode ? _self._perDeviceFitMode : perDeviceFitMode // ignore: cast_nullable_to_non_nullable
+as Map<DeviceType, ResizeFit>,perDeviceMockupStyle: null == perDeviceMockupStyle ? _self._perDeviceMockupStyle : perDeviceMockupStyle // ignore: cast_nullable_to_non_nullable
+as Map<DeviceType, MockupStyle>,configDeviceIndex: null == configDeviceIndex ? _self.configDeviceIndex : configDeviceIndex // ignore: cast_nullable_to_non_nullable
+as int,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as ResizeProgress?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,focusedIndex: null == focusedIndex ? _self.focusedIndex : focusedIndex // ignore: cast_nullable_to_non_nullable
 as int,

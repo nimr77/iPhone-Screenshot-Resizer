@@ -97,13 +97,20 @@ dart run bin/screenshot_resizer_tui.dart
 3. Select one or more device categories (iPhone, iPad, Mac, Android, Watch,
    TV) with `Space`, then `Enter` to continue.
 4. Select one or more target resolutions for the chosen categories.
-5. Pick a fit mode — **Contain** (letterbox, keep whole image) or **Cover**
+5. If you selected more than one device category, choose how fit mode &
+   mockup style are configured:
+   - **One config for all devices** — same fit mode/mockup style for every
+     device (the classic flow).
+   - **Configure each device separately** — the wizard walks through fit
+     mode + mockup style once per selected device, one at a time (e.g.
+     iPhone, then iPad, then Mac), so each device can have its own look.
+6. Pick a fit mode — **Contain** (letterbox, keep whole image) or **Cover**
    (crop to fill).
-6. Pick a mockup style — Plain, Device Frame, Drop Shadow, or Gradient
+7. Pick a mockup style — Plain, Device Frame, Drop Shadow, or Gradient
    Background — and toggle output format (PNG/JPG) with `f`.
-7. Review the summary of what will be generated, then confirm to start
+8. Review the summary of what will be generated, then confirm to start
    processing. A live progress bar tracks completion.
-8. When done, the summary screen shows success/failure counts and the
+9. When done, the summary screen shows success/failure counts and the
    output folder path.
 
 ### Keyboard Shortcuts
@@ -118,7 +125,19 @@ dart run bin/screenshot_resizer_tui.dart
 | `f`       | Toggle output format PNG/JPG (on the mockup style step) |
 
 Resized images are written to a `resized_screenshots` folder inside the
-source folder, named `{original_filename}_{width}x{height}.{ext}`.
+source folder, grouped into one subfolder per device type, e.g.:
+
+```
+resized_screenshots/
+  iphone/
+    screenshot1_1320x2868.png
+  ipad/
+    screenshot1_2048x2732.png
+  mac/
+    screenshot1_2880x1800.png
+```
+
+Each file is named `{original_filename}_{width}x{height}.{ext}`.
 
 ## Device Catalog
 
