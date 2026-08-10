@@ -69,21 +69,6 @@ abstract class WizardState with _$WizardState {
     return devices[configDeviceIndex];
   }
 
-  ResizeFit fitModeFor(DeviceType type) => perDeviceFitMode[type] ?? fitMode;
-
-  MockupStyle mockupStyleFor(DeviceType type) =>
-      perDeviceMockupStyle[type] ?? mockupStyle;
-
-  /// The device type whose resolutions are currently being picked, when
-  /// multiple device types are selected. `null` if none are selected yet.
-  DeviceType? get currentResolutionDeviceType {
-    final devices = orderedSelectedDeviceTypes;
-    if (resolutionDeviceIndex < 0 || resolutionDeviceIndex >= devices.length) {
-      return null;
-    }
-    return devices[resolutionDeviceIndex];
-  }
-
   /// The subset of [availablePresets] belonging to
   /// [currentResolutionDeviceType] — the list shown on the resolution
   /// selection screen for the device currently being paged through.
@@ -93,6 +78,16 @@ abstract class WizardState with _$WizardState {
     return availablePresets
         .where((preset) => preset.type == type)
         .toList(growable: false);
+  }
+
+  /// The device type whose resolutions are currently being picked, when
+  /// multiple device types are selected. `null` if none are selected yet.
+  DeviceType? get currentResolutionDeviceType {
+    final devices = orderedSelectedDeviceTypes;
+    if (resolutionDeviceIndex < 0 || resolutionDeviceIndex >= devices.length) {
+      return null;
+    }
+    return devices[resolutionDeviceIndex];
   }
 
   /// [selectedDeviceTypes] in the catalog's natural display order, so the
@@ -117,4 +112,9 @@ abstract class WizardState with _$WizardState {
       .toList(growable: false);
 
   int get totalOperations => images.length * selectedPresets.length;
+
+  ResizeFit fitModeFor(DeviceType type) => perDeviceFitMode[type] ?? fitMode;
+
+  MockupStyle mockupStyleFor(DeviceType type) =>
+      perDeviceMockupStyle[type] ?? mockupStyle;
 }

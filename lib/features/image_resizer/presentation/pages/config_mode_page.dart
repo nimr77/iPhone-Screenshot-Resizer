@@ -33,7 +33,10 @@ class ConfigModePage extends StatelessComponent {
           focusedIndex: state.focusedIndex,
           items: [
             for (final mode in ConfigMode.values)
-              SelectableListItem(label: mode.label, description: mode.description),
+              SelectableListItem(
+                label: mode.label,
+                description: mode.description,
+              ),
           ],
         ),
       ],

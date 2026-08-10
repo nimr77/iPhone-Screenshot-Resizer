@@ -36,6 +36,26 @@ class WizardStore extends Store<WizardState> {
        _deviceCatalogRepository = deviceCatalogRepository,
        super(WizardState.initial());
 
+  // --- Step 4: config mode ---------------------------------------------
+
+  void confirmConfigModeStep() {
+    final mode = ConfigMode.values[state.focusedIndex];
+    final firstDevice = state.orderedSelectedDeviceTypes.first;
+    emit(
+      state.copyWith(
+        configMode: mode,
+        step: WizardStep.fitModeSelection,
+        configDeviceIndex: 0,
+        focusedIndex: ResizeFit.values.indexOf(
+          mode == ConfigMode.perDevice
+              ? state.fitModeFor(firstDevice)
+              : state.fitMode,
+        ),
+        errorMessage: null,
+      ),
+    );
+  }
+
   void confirmDeviceTypeStep() {
     if (state.selectedDeviceTypes.isEmpty) {
       emit(
@@ -54,26 +74,6 @@ class WizardStore extends Store<WizardState> {
         availablePresets: presets,
         resolutionDeviceIndex: 0,
         focusedIndex: 0,
-        errorMessage: null,
-      ),
-    );
-  }
-
-  // --- Step 4: config mode ---------------------------------------------
-
-  void confirmConfigModeStep() {
-    final mode = ConfigMode.values[state.focusedIndex];
-    final firstDevice = state.orderedSelectedDeviceTypes.first;
-    emit(
-      state.copyWith(
-        configMode: mode,
-        step: WizardStep.fitModeSelection,
-        configDeviceIndex: 0,
-        focusedIndex: ResizeFit.values.indexOf(
-          mode == ConfigMode.perDevice
-              ? state.fitModeFor(firstDevice)
-              : state.fitMode,
-        ),
         errorMessage: null,
       ),
     );
@@ -258,94 +258,16 @@ class WizardStore extends Store<WizardState> {
           state.copyWith(
             step: previous,
             resolutionDeviceIndex: previous == WizardStep.resolutionSelection
-                ? (state.orderedSelectedDeviceTypes.length - 1).clamp(0, 1 << 30)
+                ? (state.orderedSelectedDeviceTypes.length - 1).clamp(
+                    0,
+                    1 << 30,
+                  )
                 : state.resolutionDeviceIndex,
             focusedIndex: 0,
             errorMessage: null,
           ),
         );
     }
-  }
-
-  void _goBackFromResolution() {
-    if (state.resolutionDeviceIndex > 0) {
-      emit(
-        state.copyWith(
-          resolutionDeviceIndex: state.resolutionDeviceIndex - 1,
-          focusedIndex: 0,
-          errorMessage: null,
-        ),
-      );
-      return;
-    }
-    emit(
-      state.copyWith(
-        step: WizardStep.deviceTypeSelection,
-        focusedIndex: 0,
-        errorMessage: null,
-      ),
-    );
-  }
-
-  void _goBackFromFitMode() {
-    if (state.configMode == ConfigMode.perDevice &&
-        state.configDeviceIndex > 0) {
-      final previousIndex = state.configDeviceIndex - 1;
-      emit(
-        state.copyWith(
-          configDeviceIndex: previousIndex,
-          focusedIndex: ResizeFit.values.indexOf(
-            state.fitModeFor(state.orderedSelectedDeviceTypes[previousIndex]),
-          ),
-          errorMessage: null,
-        ),
-      );
-      return;
-    }
-    emit(
-      state.copyWith(
-        step: state.selectedDeviceTypes.length > 1
-            ? WizardStep.configModeSelection
-            : WizardStep.resolutionSelection,
-        focusedIndex: ConfigMode.values.indexOf(state.configMode),
-        errorMessage: null,
-      ),
-    );
-  }
-
-  void _goBackFromMockupStyle() {
-    if (state.configMode == ConfigMode.perDevice &&
-        state.configDeviceIndex > 0) {
-      final previousIndex = state.configDeviceIndex - 1;
-      emit(
-        state.copyWith(
-          configDeviceIndex: previousIndex,
-          focusedIndex: MockupStyle.values.indexOf(
-            state.mockupStyleFor(
-              state.orderedSelectedDeviceTypes[previousIndex],
-            ),
-          ),
-          errorMessage: null,
-        ),
-      );
-      return;
-    }
-    final devices = state.orderedSelectedDeviceTypes;
-    final lastIndex = devices.length - 1;
-    emit(
-      state.copyWith(
-        step: WizardStep.fitModeSelection,
-        configDeviceIndex: state.configMode == ConfigMode.perDevice
-            ? lastIndex
-            : 0,
-        focusedIndex: ResizeFit.values.indexOf(
-          state.configMode == ConfigMode.perDevice
-              ? state.fitModeFor(devices[lastIndex])
-              : state.fitMode,
-        ),
-        errorMessage: null,
-      ),
-    );
   }
 
   // --- Step 2: device type -------------------------------------------------
@@ -445,5 +367,86 @@ class WizardStore extends Store<WizardState> {
     final updated = Set<String>.of(state.selectedPresetIds);
     if (!updated.remove(preset.id)) updated.add(preset.id);
     emit(state.copyWith(selectedPresetIds: updated, errorMessage: null));
+  }
+
+  void _goBackFromFitMode() {
+    if (state.configMode == ConfigMode.perDevice &&
+        state.configDeviceIndex > 0) {
+      final previousIndex = state.configDeviceIndex - 1;
+      emit(
+        state.copyWith(
+          configDeviceIndex: previousIndex,
+          focusedIndex: ResizeFit.values.indexOf(
+            state.fitModeFor(state.orderedSelectedDeviceTypes[previousIndex]),
+          ),
+          errorMessage: null,
+        ),
+      );
+      return;
+    }
+    emit(
+      state.copyWith(
+        step: state.selectedDeviceTypes.length > 1
+            ? WizardStep.configModeSelection
+            : WizardStep.resolutionSelection,
+        focusedIndex: ConfigMode.values.indexOf(state.configMode),
+        errorMessage: null,
+      ),
+    );
+  }
+
+  void _goBackFromMockupStyle() {
+    if (state.configMode == ConfigMode.perDevice &&
+        state.configDeviceIndex > 0) {
+      final previousIndex = state.configDeviceIndex - 1;
+      emit(
+        state.copyWith(
+          configDeviceIndex: previousIndex,
+          focusedIndex: MockupStyle.values.indexOf(
+            state.mockupStyleFor(
+              state.orderedSelectedDeviceTypes[previousIndex],
+            ),
+          ),
+          errorMessage: null,
+        ),
+      );
+      return;
+    }
+    final devices = state.orderedSelectedDeviceTypes;
+    final lastIndex = devices.length - 1;
+    emit(
+      state.copyWith(
+        step: WizardStep.fitModeSelection,
+        configDeviceIndex: state.configMode == ConfigMode.perDevice
+            ? lastIndex
+            : 0,
+        focusedIndex: ResizeFit.values.indexOf(
+          state.configMode == ConfigMode.perDevice
+              ? state.fitModeFor(devices[lastIndex])
+              : state.fitMode,
+        ),
+        errorMessage: null,
+      ),
+    );
+  }
+
+  void _goBackFromResolution() {
+    if (state.resolutionDeviceIndex > 0) {
+      emit(
+        state.copyWith(
+          resolutionDeviceIndex: state.resolutionDeviceIndex - 1,
+          focusedIndex: 0,
+          errorMessage: null,
+        ),
+      );
+      return;
+    }
+    emit(
+      state.copyWith(
+        step: WizardStep.deviceTypeSelection,
+        focusedIndex: 0,
+        errorMessage: null,
+      ),
+    );
   }
 }

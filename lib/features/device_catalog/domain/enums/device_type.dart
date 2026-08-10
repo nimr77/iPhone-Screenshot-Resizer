@@ -8,6 +8,18 @@ enum DeviceType {
   appleWatch,
   appleTv;
 
+  /// Folder-safe slug used to group exported screenshots by device, e.g.
+  /// `android-phone`.
+  String get folderSlug => switch (this) {
+    DeviceType.iphone => 'iphone',
+    DeviceType.ipad => 'ipad',
+    DeviceType.mac => 'mac',
+    DeviceType.androidPhone => 'android-phone',
+    DeviceType.androidTablet => 'android-tablet',
+    DeviceType.appleWatch => 'apple-watch',
+    DeviceType.appleTv => 'apple-tv',
+  };
+
   String get label => switch (this) {
     DeviceType.iphone => 'iPhone',
     DeviceType.ipad => 'iPad',
@@ -26,17 +38,5 @@ enum DeviceType {
     DeviceType.appleTv => 'Apple',
     DeviceType.mac => 'Mac',
     DeviceType.androidPhone || DeviceType.androidTablet => 'Android',
-  };
-
-  /// Folder-safe slug used to group exported screenshots by device, e.g.
-  /// `android-phone`.
-  String get folderSlug => switch (this) {
-    DeviceType.iphone => 'iphone',
-    DeviceType.ipad => 'ipad',
-    DeviceType.mac => 'mac',
-    DeviceType.androidPhone => 'android-phone',
-    DeviceType.androidTablet => 'android-tablet',
-    DeviceType.appleWatch => 'apple-watch',
-    DeviceType.appleTv => 'apple-tv',
   };
 }
